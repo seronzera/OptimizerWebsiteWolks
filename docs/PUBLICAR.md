@@ -18,10 +18,16 @@ ligado e sem cartão.
 3. Preencha:
    - `DATABASE_URL`: o endereço do Supabase;
    - `BOOTSTRAP_ADMIN_PASSWORD`: a senha do usuário **admin** (mín. 10 caracteres, letras e números, **sem** a palavra "admin");
-   - Bling (`BLING_CLIENT_ID`, `BLING_CLIENT_SECRET`, `BLING_REDIRECT_URI` = `https://SEU-ENDERECO.onrender.com/api/bling/callback`);
-   - opcionais: `GMAIL_SCRIPT_URL`/`GMAIL_SCRIPT_SECRET` (código de cadastro por e-mail) e `AI_API_KEY` (IA).
+   - só isso. Bling, e-mail e IA ficam para depois (Render › serviço › **Environment**).
+   A central começa em **modo demonstração** (produtos fictícios) para testar sem o Bling. Os usuários da
+   demonstração (`admin`, `gestor`, `ana`, `bruno`) usam a mesma senha do `BOOTSTRAP_ADMIN_PASSWORD`.
 4. **Apply**. Em alguns minutos a central fica no ar em `https://itcomtech-estoque.onrender.com` (ou parecido — o endereço aparece no painel).
-5. No app do Bling (developers.bling.com.br), atualize o **Link de redirecionamento** para o novo endereço.
+5. **Quando tiver acesso ao Bling:** em Render › **Environment** adicione `BLING_CLIENT_ID`, `BLING_CLIENT_SECRET` e
+   `BLING_REDIRECT_URI` (= `https://SEU-ENDERECO.onrender.com/api/bling/callback`), atualize o mesmo link no app do
+   Bling (developers.bling.com.br) e, no sistema, **Administração › Integração Bling › Usar Bling real** (os dados
+   fictícios são apagados) → **Conectar ao Bling**.
+6. **Cadastro da equipe sem e-mail configurado:** crie os usuários em **Administração › Usuários** (o "Criar conta"
+   depende do envio do código por e-mail).
 
 **Sem "dormir":** no plano gratuito o Render desliga o serviço após 15 min sem acesso. A própria central se chama
 a cada 10 min e fica sempre acordada (para desligar isso: variável `KEEP_ALIVE=false`).

@@ -29,27 +29,16 @@ services:
         value: admin
       - key: BOOTSTRAP_ADMIN_PASSWORD
         sync: false
-      # Produção: sem dados fictícios
+      # Começa com dados FICTÍCIOS para testar sem o Bling. Ao clicar em "Usar Bling real"
+      # (Administração › Integração Bling) os dados fictícios são apagados.
       - key: SEED_DEMO_IF_EMPTY
-        value: "false"
-      # Bling (app criado em developers.bling.com.br) — colar ao criar
-      - key: BLING_CLIENT_ID
-        sync: false
-      - key: BLING_CLIENT_SECRET
-        sync: false
-      - key: BLING_REDIRECT_URI
-        sync: false
-      # Código de cadastro por e-mail (Gmail + Apps Script) — opcional
-      - key: EMAIL_PROVIDER
-        value: gmail_script
-      - key: GMAIL_SCRIPT_URL
-        sync: false
-      - key: GMAIL_SCRIPT_SECRET
-        sync: false
-      # IA (Google Gemini) — opcional; sem chave, as respostas vêm do próprio sistema
+        value: "true"
+      # IA (Google Gemini): o modelo fica pronto; a chave AI_API_KEY pode ser colocada depois em Environment
       - key: AI_BASE_URL
         value: https://generativelanguage.googleapis.com/v1beta/openai
       - key: AI_MODEL
         value: gemini-flash-latest
-      - key: AI_API_KEY
-        sync: false
+# Depois, quando tiver acesso, adicione em Render › itcomtech-estoque › Environment:
+#   BLING_CLIENT_ID, BLING_CLIENT_SECRET, BLING_REDIRECT_URI  (conexão com o Bling)
+#   EMAIL_PROVIDER=gmail_script, GMAIL_SCRIPT_URL, GMAIL_SCRIPT_SECRET  (código de cadastro por e-mail)
+#   AI_API_KEY  (IA)
