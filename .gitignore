@@ -3,3 +3,6 @@ dist/
 .env
 !.env.example
 coverage/
+
+# aplicativo de Windows: instaladores gerados
+desktop/release/

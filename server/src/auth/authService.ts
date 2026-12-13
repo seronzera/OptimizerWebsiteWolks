@@ -61,8 +61,10 @@ export async function hashPassword(pw: string): Promise<string> {
 export async function createUser(
   u: { username: string; name: string; password: string; role: Role; blingSellerId?: number | null },
   db: Db = pool,
+  /** só para os usuários fictícios da demonstração (ex.: "admin" / "DemoAdmin2026") */
+  opts: { allowNameInPassword?: boolean } = {},
 ): Promise<SessionUser> {
-  const policy = validatePasswordPolicy(u.password, [u.username]);
+  const policy = validatePasswordPolicy(u.password, opts.allowNameInPassword ? [] : [u.username]);
   if (policy) throw new Error(policy);
   const { rows } = await db.query(
     `INSERT INTO users (username, name, password_hash, role, bling_seller_id) VALUES (lower($1), $2, $3, $4, $5)

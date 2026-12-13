@@ -10,7 +10,30 @@ pg.types.setTypeParser(1082, (v) => v);
 
 export type Db = pg.Pool | pg.PoolClient;
 
-export let pool = new pg.Pool({ connectionString: config.DATABASE_URL, max: 10 });
+/**
+ * Bancos na nuvem (Supabase, Neon…) exigem conexão criptografada. Para endereços que não são locais e não
+ * dizem nada sobre SSL, liga o SSL automaticamente. DATABASE_SSL=off desliga; =verify exige certificado válido.
+ */
+function sslOption(url: string): pg.PoolConfig['ssl'] {
+  const mode = (process.env.DATABASE_SSL ?? '').toLowerCase();
+  if (mode === 'off') return undefined;
+  if (mode === 'verify') return { rejectUnauthorized: true };
+  if (/sslmode=/i.test(url)) return undefined; // o próprio endereço já define
+  let host = '';
+  try {
+    host = new URL(url).hostname;
+  } catch {
+    return undefined;
+  }
+  const local = !host || host === 'localhost' || host === '127.0.0.1' || host.endsWith('.internal') || !host.includes('.');
+  return local ? undefined : { rejectUnauthorized: false };
+}
+
+export let pool = new pg.Pool({
+  connectionString: config.DATABASE_URL,
+  max: Number(process.env.DB_POOL_MAX) || 10,
+  ssl: sslOption(config.DATABASE_URL),
+});
 
 /** Usado pelos testes para apontar para outro banco. */
 export function setPool(p: pg.Pool) {

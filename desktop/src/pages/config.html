@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'">
+  <title>ITCOMTECH Estoque — endereço da central</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="glow"></div><div class="grid"></div>
+  <form class="box" id="form">
+    <img class="logo" src="logo.png" alt="ITCOMTECH">
+    <div class="tag">Estoque Inteligente</div>
+    <h1>Endereço da central</h1>
+    <p>Informe o endereço passado pelo administrador do sistema.</p>
+    <input id="url" type="url" placeholder="https://itcomtech-estoque.onrender.com" required autofocus spellcheck="false">
+    <div class="err" id="err"></div>
+    <div class="row">
+      <button class="btn" type="submit" id="save">Conectar</button>
+      <button class="btn ghost" type="button" id="back">Voltar</button>
+    </div>
+    <p class="muted mt">Versão <span id="ver"></span></p>
+  </form>
+  <script src="config.js"></script>
+</body>
+</html>

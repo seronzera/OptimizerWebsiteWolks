@@ -44,7 +44,7 @@ export async function seedDemo(log = console.log, passwordOverride?: string) {
   const users: Record<string, string> = {};
   for (const u of DEMO_USERS) {
     const existing = await pool.query('SELECT id FROM users WHERE username = $1', [u.username]);
-    users[u.username] = existing.rows[0]?.id ?? (await createUser({ ...u, password: passwordOverride ?? u.password })).id;
+    users[u.username] = existing.rows[0]?.id ?? (await createUser({ ...u, password: passwordOverride ?? u.password }, pool, { allowNameInPassword: true })).id;
   }
 
   const rules: [number, string, string, string, string][] = [

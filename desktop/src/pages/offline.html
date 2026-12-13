@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'">
+  <title>ITCOMTECH Estoque — sem conexão</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="glow"></div><div class="grid"></div>
+  <div class="box">
+    <img class="logo" src="logo.png" alt="ITCOMTECH">
+    <div class="tag">Estoque Inteligente</div>
+    <div class="icon">📡</div>
+    <h1>Não foi possível conectar à central</h1>
+    <p>Confira a internet deste computador e tente de novo. Se o problema continuar, avise o administrador do sistema.</p>
+    <div class="row">
+      <button class="btn" id="retry">Tentar de novo</button>
+      <button class="btn ghost" id="config">Alterar endereço da central</button>
+    </div>
+    <p class="muted mt">Tentando de novo automaticamente em <span id="t">30</span> s · Central: <span id="server"></span></p>
+  </div>
+  <script src="offline.js"></script>
+</body>
+</html>

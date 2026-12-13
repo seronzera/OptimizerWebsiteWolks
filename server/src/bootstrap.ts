@@ -58,7 +58,12 @@ export async function bootstrap(log: (msg: string) => void): Promise<void> {
   if (username && config.BOOTSTRAP_ADMIN_PASSWORD) {
     const exists = await pool.query('SELECT 1 FROM users WHERE username = $1', [username]);
     if (exists.rowCount === 0) {
-      await createUser({ username, name: 'Administrador', password: config.BOOTSTRAP_ADMIN_PASSWORD, role: 'admin' });
+      try {
+        await createUser({ username, name: 'Administrador', password: config.BOOTSTRAP_ADMIN_PASSWORD, role: 'admin' });
+      } catch (err) {
+        // mensagem clara no log da hospedagem, em vez de um erro genérico
+        throw new Error(`A senha definida em BOOTSTRAP_ADMIN_PASSWORD foi recusada: ${(err as Error).message} Troque o valor da variável e publique de novo.`);
+      }
       log(`administrador "${username}" criado`);
     }
   }

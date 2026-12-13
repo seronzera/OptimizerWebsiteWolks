@@ -1,0 +1,15 @@
+﻿ITCOMTECH ESTOQUE INTELIGENTE — TERMOS DE USO INTERNO
+
+1. Este programa é de uso exclusivo dos colaboradores da ITCOMTECH autorizados pela empresa.
+
+2. O acesso é pessoal e intransferível. Não compartilhe seu usuário, senha ou código de verificação.
+
+3. As informações exibidas (estoque, pedidos, clientes e reservas) são confidenciais e não podem ser
+   repassadas a terceiros.
+
+4. O sistema apenas consulta o ERP Bling. Reservas e solicitações de compra são registros internos
+   e não alteram pedidos nem estoque no Bling.
+
+5. Os acessos e as operações realizadas ficam registrados para fins de auditoria e segurança.
+
+Ao instalar, você declara estar de acordo com estes termos.

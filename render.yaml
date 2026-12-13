@@ -1,10 +1,13 @@
-# Publicação no Render (https://render.com) a partir deste repositório.
+# Central do ITCOMTECH Estoque no Render (plano gratuito) + banco PostgreSQL gratuito no Supabase.
+# Passo a passo completo: docs/PUBLICAR.md › "Central gratuita: Render + Supabase".
 # No Render: New → Blueprint → escolha este repositório → preencha os valores pedidos.
 services:
   - type: web
     name: itcomtech-estoque
     runtime: node
     plan: free
+    region: virginia
+    branch: claude/great-gates-t0hp3w
     buildCommand: npm run build
     startCommand: npm start
     healthCheckPath: /api/health
@@ -13,23 +16,40 @@ services:
         value: "22"
       - key: NODE_ENV
         value: production
+      # Chave que criptografa os tokens do Bling no banco (gerada automaticamente; não troque depois)
       - key: TOKEN_ENCRYPTION_KEY
         generateValue: true
-      # Endereço do banco PostgreSQL (ex.: Neon gratuito) — colar ao criar
+      # Endereço do banco no Supabase (Connect → Session pooler) — colar ao criar
       - key: DATABASE_URL
         sync: false
-      # Senha do administrador "admin" (e dos usuários da demonstração) — você escolhe
+      - key: DB_POOL_MAX
+        value: "5"
+      # Primeiro administrador. A senha NÃO pode conter o nome do usuário (ex.: "admin").
       - key: BOOTSTRAP_ADMIN_USERNAME
         value: admin
       - key: BOOTSTRAP_ADMIN_PASSWORD
         sync: false
-      # Carrega dados fictícios de demonstração na primeira vez (mude para false depois)
+      # Produção: sem dados fictícios
       - key: SEED_DEMO_IF_EMPTY
-        value: "true"
-      # IA gratuita (Google Gemini) — opcional
+        value: "false"
+      # Bling (app criado em developers.bling.com.br) — colar ao criar
+      - key: BLING_CLIENT_ID
+        sync: false
+      - key: BLING_CLIENT_SECRET
+        sync: false
+      - key: BLING_REDIRECT_URI
+        sync: false
+      # Código de cadastro por e-mail (Gmail + Apps Script) — opcional
+      - key: EMAIL_PROVIDER
+        value: gmail_script
+      - key: GMAIL_SCRIPT_URL
+        sync: false
+      - key: GMAIL_SCRIPT_SECRET
+        sync: false
+      # IA (Google Gemini) — opcional; sem chave, as respostas vêm do próprio sistema
       - key: AI_BASE_URL
         value: https://generativelanguage.googleapis.com/v1beta/openai
       - key: AI_MODEL
-        value: gemini-flash-lite-latest
+        value: gemini-flash-latest
       - key: AI_API_KEY
         sync: false

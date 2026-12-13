@@ -1,6 +1,56 @@
 # Publicar o sistema (dá para fazer pelo celular)
 
-## Opção A — Railway (recomendado: não "dorme" e o banco fica junto)
+## Central gratuita: Render + Supabase (recomendado)
+
+A central é o servidor e o banco de dados que todos os computadores usam. Fica na nuvem, de graça, sem PC
+ligado e sem cartão.
+
+**1. Banco de dados — Supabase (gratuito)**
+1. Entre em <https://supabase.com> → **Start your project** → entre com o GitHub ou e-mail.
+2. **New project** → nome `itcomtech-estoque` → crie uma senha forte para o banco (guarde) → região **South America (São Paulo)** → **Create**.
+3. Quando terminar, clique em **Connect** (topo) → aba **Connection string** → escolha **Session pooler**.
+4. Copie o endereço (começa com `postgresql://postgres.`) e troque `[YOUR-PASSWORD]` pela senha do passo 2.
+   Esse é o `DATABASE_URL`.
+
+**2. Servidor — Render (gratuito)**
+1. Entre em <https://render.com> com a conta do GitHub que tem este repositório.
+2. **New → Blueprint** → escolha o repositório `OptimizerWebsiteWolks` → o Render lê o arquivo `render.yaml`.
+3. Preencha:
+   - `DATABASE_URL`: o endereço do Supabase;
+   - `BOOTSTRAP_ADMIN_PASSWORD`: a senha do usuário **admin** (mín. 10 caracteres, letras e números, **sem** a palavra "admin");
+   - Bling (`BLING_CLIENT_ID`, `BLING_CLIENT_SECRET`, `BLING_REDIRECT_URI` = `https://SEU-ENDERECO.onrender.com/api/bling/callback`);
+   - opcionais: `GMAIL_SCRIPT_URL`/`GMAIL_SCRIPT_SECRET` (código de cadastro por e-mail) e `AI_API_KEY` (IA).
+4. **Apply**. Em alguns minutos a central fica no ar em `https://itcomtech-estoque.onrender.com` (ou parecido — o endereço aparece no painel).
+5. No app do Bling (developers.bling.com.br), atualize o **Link de redirecionamento** para o novo endereço.
+
+**Sem "dormir":** no plano gratuito o Render desliga o serviço após 15 min sem acesso. A própria central se chama
+a cada 10 min e fica sempre acordada (para desligar isso: variável `KEEP_ALIVE=false`).
+
+**Primeiro acesso:** entre como `admin`, ative a verificação em duas etapas, conecte o Bling em
+**Administração › Integração Bling** e confira as **Regras de situação**.
+
+---
+
+## Aplicativo de Windows (instalador)
+
+O arquivo `ITCOMTECH-Estoque-Instalador-<versão>.exe` instala o sistema de verdade: em "Arquivos de Programas"
+(ou na pasta do usuário, se ele não for administrador do PC), com atalho no menu Iniciar e na área de trabalho e
+desinstalador em **Configurações › Aplicativos**. O app abre a central numa janela própria, com a abertura animada.
+
+- **Distribuir:** mande o instalador para a equipe (WhatsApp, Google Drive…). Cada pessoa instala, clica em
+  **Criar conta** (ou entra com o usuário criado pelo administrador) e pronto.
+- **Endereço da central:** já vem gravado no instalador. Se mudar, na tela "Não foi possível conectar" use
+  **Alterar endereço da central** (ou `Ctrl+Shift+S`).
+- **Atualizações:** telas e funções novas chegam sozinhas, porque o app abre a central. Só é preciso reinstalar
+  quando o próprio aplicativo mudar.
+- **Windows SmartScreen:** como o instalador não tem certificado digital pago, o Windows pode mostrar
+  "O Windows protegeu o computador" → clique em **Mais informações › Executar assim mesmo**.
+- **Gerar de novo** (com outro endereço): edite `serverUrl` em `desktop/package.json` e rode
+  `cd desktop && npm install && npm run dist` — o instalador sai em `desktop/release/`.
+
+---
+
+## Alternativa paga — Railway (não "dorme" e o banco fica junto)
 
 Custo: teste grátis com crédito inicial; depois, plano Hobby (~US$ 5/mês, que já inclui US$ 5 de uso —
 um sistema deste porte costuma caber nesse valor). Confira em railway.com/pricing.
@@ -32,7 +82,7 @@ O arquivo `railway.json` já define build, início e verificação de saúde.
 
 ---
 
-## Opção B — Render + Neon (gratuito)
+## Alternativa antiga — Render + Neon (o Neon gratuito tem limite de horas por mês; prefira o Supabase acima)
 
 Hospedagem: **Render** (servidor, plano gratuito) + **Neon** (banco PostgreSQL, plano gratuito).
 

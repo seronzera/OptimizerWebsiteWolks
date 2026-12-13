@@ -1,0 +1,76 @@
+{
+  "name": "itcomtech-estoque",
+  "productName": "ITCOMTECH Estoque",
+  "version": "1.0.0",
+  "description": "ITCOMTECH Estoque Inteligente",
+  "author": "ITCOMTECH",
+  "private": true,
+  "main": "src/main.js",
+  "serverUrl": "https://itcomtech-estoque.onrender.com",
+  "scripts": {
+    "start": "electron .",
+    "dist": "node build/build.js"
+  },
+  "devDependencies": {
+    "electron": "33.2.1",
+    "electron-builder": "25.1.8",
+    "resedit": "^2.0.3"
+  },
+  "build": {
+    "appId": "br.com.itcomtech.estoque",
+    "productName": "ITCOMTECH Estoque",
+    "copyright": "Copyright ITCOMTECH",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png",
+      "artifactName": "ITCOMTECH-Estoque-Instalador-${version}.${ext}",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "ITCOMTECH Estoque",
+      "uninstallDisplayName": "ITCOMTECH Estoque",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "language": "1046",
+      "installerLanguages": [
+        "pt_BR"
+      ],
+      "license": "build/licenca.txt"
+    },
+    "afterPack": "build/after-pack.js",
+    "publish": [
+      {
+        "provider": "generic",
+        "url": "https://itcomtech-estoque.onrender.com/desktop"
+      }
+    ]
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dseronn-code/OptimizerWebsiteWolks"
+  }
+}
