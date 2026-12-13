@@ -11,7 +11,18 @@ macos.isMacOsCatalina = () => true;
 
 const { build, Platform, Arch } = require('electron-builder');
 
-build({ targets: Platform.WINDOWS.createTarget('nsis', Arch.x64), publish: 'never' })
+// SERVER_URL=https://… npm run dist  → instalador já apontando para outra central (sem mudar o padrão do projeto)
+const server = process.env.SERVER_URL;
+const { publish: _publish, ...base } = require('../package.json').build;
+const config = server
+  ? {
+      ...base,
+      extraMetadata: { serverUrl: server.replace(/\/+$/, '') },
+      win: { ...base.win, artifactName: `ITCOMTECH-Estoque-Instalador-\${version}-${new URL(server).hostname.split('.')[0]}.\${ext}` },
+    }
+  : undefined;
+
+build({ targets: Platform.WINDOWS.createTarget('nsis', Arch.x64), publish: 'never', config })
   .then((files) => console.log('\nInstalador gerado:\n' + files.filter((f) => f.endsWith('.exe')).map((f) => '  ' + f).join('\n')))
   .catch((err) => {
     console.error(err);
